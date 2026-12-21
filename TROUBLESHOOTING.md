@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Quick fixes for common install snags. For the full guide (providers, activation, agent loop, Cloud Boost) see [bodegaone.ai/help](https://bodegaone.ai/help).
+Quick fixes for common install snags. For the full documentation see [bodegaone.ai/docs/code](https://www.bodegaone.ai/docs/code).
 
 ---
 
@@ -8,7 +8,7 @@ Quick fixes for common install snags. For the full guide (providers, activation,
 
 ### "Windows protected your PC" / SmartScreen blue screen
 
-The May 2026 beta ships unsigned. SmartScreen will warn — that's expected, not malware.
+The Windows beta ships unsigned. SmartScreen will warn — that's expected, not malware.
 
 Click **More info → Run anyway**. Or use the PowerShell installer below, which downloads and unblocks in one shot:
 
@@ -62,13 +62,13 @@ The NSIS installer installs **per-user** by default (`%LOCALAPPDATA%\Programs\Bo
 
 ### "Bodega One is damaged and can't be opened"
 
-Gatekeeper quarantine on an unsigned/un-notarized build. Strip the quarantine flag:
+Current macOS builds are signed and notarized, so you should not see this. Download the [latest release](https://github.com/BodegaoneAI/bodegaone-releases/releases/latest) again first. If the message stays, and you downloaded the app from this repo, strip the quarantine flag:
 
 ```bash
 xattr -cr /Applications/Bodega\ One.app
 ```
 
-Then open it normally. Apple notarization is in flight — once approved, this stops happening.
+Then open it normally.
 
 ### Wrong DMG (Apple Silicon vs. Intel)
 
@@ -81,7 +81,7 @@ Check yours: Apple menu → About This Mac → Chip.
 
 ### "App can't be opened because Apple cannot check it for malicious software"
 
-Same fix as the damaged-app message — `xattr -cr` strips quarantine. Or right-click the app → Open → Open (twice) to bypass once.
+Same fix as the damaged-app message: download the latest release again first.
 
 ---
 
@@ -90,8 +90,8 @@ Same fix as the damaged-app message — `xattr -cr` strips quarantine. Or right-
 ### AppImage won't run
 
 ```bash
-chmod +x Bodega-One-latest-x64.AppImage
-./Bodega-One-latest-x64.AppImage
+chmod +x Bodega-One-latest-x86_64.AppImage
+./Bodega-One-latest-x86_64.AppImage
 ```
 
 ### "AppImages require FUSE"
@@ -105,7 +105,7 @@ sudo apt install libfuse2
 Or extract and run without FUSE:
 
 ```bash
-./Bodega-One-latest-x64.AppImage --appimage-extract
+./Bodega-One-latest-x86_64.AppImage --appimage-extract
 ./squashfs-root/AppRun
 ```
 
@@ -120,7 +120,7 @@ sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox
 Or launch with `--no-sandbox` (less secure):
 
 ```bash
-./Bodega-One-latest-x64.AppImage --no-sandbox
+./Bodega-One-latest-x86_64.AppImage --no-sandbox
 ```
 
 ---
@@ -141,12 +141,7 @@ NSIS upgrades require the old version to fully close. If you have the app open, 
 
 ## Beta expiry
 
-May 2026 beta builds expire. After expiry, the app shows a terminal screen and stops working. Grab a newer build from the [latest release](https://github.com/BodegaoneAI/bodegaone-releases/releases/latest).
-
-- Public binaries: expire **2026-06-01**
-- Influencer/press binaries: expire **2026-07-07**
-
-This is intentional — keeps stale beta builds from staying in circulation forever.
+Beta builds no longer expire, starting with v1.0.0-beta.35. If an older build shows an expiry notice, install the [latest release](https://github.com/BodegaoneAI/bodegaone-releases/releases/latest) to continue.
 
 ---
 
@@ -164,7 +159,7 @@ The most recent file is `main.log`. For provider-specific issues, also check `ba
 
 ## Still stuck
 
-Open an issue at [bodegaone.ai/feedback](https://bodegaone.ai/feedback) or email [help@bodegaone.ai](mailto:help@bodegaone.ai). Include:
+Open an issue in [this repo](https://github.com/BodegaoneAI/bodegaone-releases/issues) or email [help@bodegaone.ai](mailto:help@bodegaone.ai). Include:
 
 - OS + version
 - Bodega One version (Help → About, or check the installer filename)
